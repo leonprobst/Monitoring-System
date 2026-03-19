@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from crud import add_heartbeat
+from crud import add_heartbeat, add_log
 
 app = FastAPI()
 
@@ -22,3 +22,14 @@ def heartbeat(payload: dict):
     add_heartbeat(service_name)
     
     return {"status": "ok"}
+
+@app.post("/log")
+def log(payload: dict):
+    service_name = payload.get("service_name")
+    level = payload.get("level")
+    message = payload.get("message")
+    
+    if not service_name or not level or not message:
+        raise HTTPException(status_code=400, detail="service_name, level and message are required")
+    add_log(service_name, level, message)
+    return {"status": "log received"}
