@@ -27,5 +27,5 @@ def get_service_status():
     result = {}
     for name, data in services.items():
         status = "UP" if now -data["last_heartbeat"] < 30 else "DOWN"
-        result[name] = {"status": status, "errors": data["errors"]}
+        result[name] = {"status": status, "errors": data["errors"], "logs": data.get("logs", [])[-5:]}
     return result
