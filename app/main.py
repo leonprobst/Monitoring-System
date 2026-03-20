@@ -1,7 +1,12 @@
 from fastapi import FastAPI, HTTPException
-from .crud import add_heartbeat, add_log, get_service_status
+from crud import add_heartbeat, add_log, get_service_status
+from db import init_db
 
 app = FastAPI()
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
 
 @app.get("/")
 def read_root():

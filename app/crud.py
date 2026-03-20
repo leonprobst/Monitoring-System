@@ -1,6 +1,6 @@
 import datetime
 from sqlalchemy import func
-from .db import SessionLocal, Service, Log
+from db import SessionLocal, Service, Log
 
 services = {}
 

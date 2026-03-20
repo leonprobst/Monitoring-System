@@ -1,17 +1,19 @@
 import time
 from threading import Thread
-from fake_services.configs import SERVICES
-from fake_services.fake_service import FakeService
+from configs import SERVICES
+from fake_service import FakeService
+import os
 
 threads = []
 
 def main():
+    base_url = os.getenv("BASE_URL", "http://api:8000")
     for config in SERVICES:
         service = FakeService(
             config["name"],
             config["heartbeat_interval"],
             config["error_rate"],
-            "http://localhost:8000",
+            base_url,
         )
         print(f"Starting {service.service_name}...")
         thread = Thread(target=service.run, name=service.service_name)

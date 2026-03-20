@@ -2,10 +2,18 @@ from sqlalchemy import create_engine, Column, Integer, String, Text, TIMESTAMP, 
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import datetime
+import os
 
-DATABASE_URL = "postgresql://postgres:admin@localhost:5432/monitoring"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:admin@postgres:5432/monitoring")
 
-engine = create_engine(DATABASE_URL)
+# Configure engine with connection pooling and timeouts
+engine = create_engine(
+    DATABASE_URL,
+    pool_size=5,
+    max_overflow=10,
+    pool_recycle=3600,
+    pool_pre_ping=True
+)
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
 
@@ -23,5 +31,6 @@ class Log(Base):
     level = Column(String)
     message = Column(Text)
     timestamp = Column(TIMESTAMP(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
-    
-Base.metadata.create_all(bind=engine)
+
+def init_db():
+    Base.metadata.create_all(bind=engine)
