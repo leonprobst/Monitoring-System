@@ -1,4 +1,4 @@
-from app.crud import add_heartbeat, add_log, get_service_status
+import requests, time, random
 
 class FakeService:
     def __init__(self, service_name, heartbeat_interval, error_rate, base_url):
@@ -8,10 +8,28 @@ class FakeService:
         self.base_url = base_url
     
     def send_heartbeat(self):
-        add_heartbeat(self.service_name)
-        
+        try:
+            requests.post(f"{self.base_url}/heartbeat", json={"service_name": self.service_name})
+        except requests.RequestException as e:
+            print(f"Error sending heartbeat for {self.service_name}: {e}")
+
     def send_log(self, level, message):
-        add_log(self.service_name, level, message)
-    
+        try:
+            requests.post(f"{self.base_url}/log", json={"service_name": self.service_name, "level": level, "message": message})
+        except requests.RequestException as e:
+            print(f"Error sending log for {self.service_name}: {e}")
+
     def get_status(self):
-        return get_service_status()
+        try:
+            requests.get(f"{self.base_url}/services")
+        except requests.RequestException as e:
+            print(f"Error getting status for {self.service_name}: {e}")
+            
+    def run(self):
+        while True:
+            self.send_heartbeat()
+            if random.random() < self.error_rate:
+                self.send_log("ERROR", f"{self.service_name} simulated error.")
+            else:
+                self.send_log("INFO", f"{self.service_name} is running normally.")
+            time.sleep(self.heartbeat_interval)
