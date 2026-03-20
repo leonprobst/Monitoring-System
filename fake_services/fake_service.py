@@ -21,9 +21,12 @@ class FakeService:
 
     def get_status(self):
         try:
-            requests.get(f"{self.base_url}/services")
+            response = requests.get(f"{self.base_url}/services", timeout=5)
+            response.raise_for_status()
+            return response.json()
         except requests.RequestException as e:
             print(f"Error getting status for {self.service_name}: {e}")
+            return None
             
     def run(self):
         while True:

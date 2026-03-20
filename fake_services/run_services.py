@@ -1,3 +1,4 @@
+import time
 from threading import Thread
 from fake_services.configs import SERVICES
 from fake_services.fake_service import FakeService
@@ -12,10 +13,13 @@ def main():
             config["error_rate"],
             "http://localhost:8000",
         )
-        thread = Thread(target=service.run)
+        print(f"Starting {service.service_name}...")
+        thread = Thread(target=service.run, name=service.service_name)
         thread.start()
         threads.append(thread)
-        print(service.get_status())
+        time.sleep(0.2)
+        statuses = service.get_status() or {}
+        print({service.service_name: statuses.get(service.service_name)})
 
 if __name__ == "__main__":
     main()
