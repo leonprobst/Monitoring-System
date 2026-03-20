@@ -13,7 +13,7 @@ class Service(Base):
     __tablename__ = "services"
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, unique=True, index=True)
-    last_heartbeat = Column(TIMESTAMP, default=datetime.datetime.now(datetime.timezone.utc))
+    last_heartbeat = Column(TIMESTAMP(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
     error_count = Column(Integer, default=0)
     
 class Log(Base):
@@ -22,6 +22,6 @@ class Log(Base):
     service_id = Column(Integer, ForeignKey("services.id"))
     level = Column(String)
     message = Column(Text)
-    timestamp = Column(TIMESTAMP, default=datetime.datetime.now(datetime.timezone.utc))
+    timestamp = Column(TIMESTAMP(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
     
 Base.metadata.create_all(bind=engine)
