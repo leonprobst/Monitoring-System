@@ -1,8 +1,5 @@
 from fastapi import FastAPI, HTTPException
-try:
-    from .crud import add_heartbeat, add_log, get_service_status
-except ImportError:
-    from crud import add_heartbeat, add_log, get_service_status
+from .crud import add_heartbeat, add_log, get_service_status
 
 app = FastAPI()
 
