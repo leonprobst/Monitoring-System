@@ -1,5 +1,8 @@
 from fastapi import FastAPI, HTTPException
-from crud import add_heartbeat, add_log, get_service_status
+try:
+    from .crud import add_heartbeat, add_log, get_service_status
+except ImportError:
+    from crud import add_heartbeat, add_log, get_service_status
 
 app = FastAPI()
 
@@ -43,6 +46,6 @@ def log(payload: dict):
     add_log(service_name, level, message)
     return {"status": "log received"}
 
-@app.get("/services"):
+@app.get("/services")
 def services():
     return get_service_status()
