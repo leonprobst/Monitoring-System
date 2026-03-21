@@ -7,10 +7,11 @@ app = FastAPI()
 @app.on_event("startup")
 def startup_event():
     init_db()
-
+    
 @app.get("/")
-def read_root():
-    return {"message:" "Hello World"}
+def services():
+    return get_service_status()
+
 
 @app.post("/heartbeat")
 def heartbeat(payload: dict):
@@ -47,7 +48,3 @@ def log(payload: dict):
         raise HTTPException(status_code=400, detail="service_name, level and message are required")
     add_log(service_name, level, message)
     return {"status": "log received"}
-
-@app.get("/services")
-def services():
-    return get_service_status()
