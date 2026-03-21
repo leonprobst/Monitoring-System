@@ -80,7 +80,7 @@ A lightweight monitoring system that simulates multiple services, tracks their h
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/leonprobst/Monitoring-System
 cd Portfolio-Projekt
 ```
 
