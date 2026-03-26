@@ -30,6 +30,15 @@ services:
       - api
     environment:
       BASE_URL: http://api:8000
+  
+  job_scheduler:
+    build:
+      context: .
+      dockerfile: job_scheduler/Dockerfile
+    depends_on:
+      - fake_services
+    environment:
+      BASE_URL: http://api:8000
 
 volumes:
   postgres_data:

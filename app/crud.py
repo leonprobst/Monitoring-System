@@ -30,6 +30,7 @@ def add_log(service_name, level, message):
     db.add(log)
     db.commit()
     db.close()
+
 def get_service_status():
     #returns status of all services based on last heartbeat and error count
     db = SessionLocal()
@@ -77,7 +78,16 @@ def get_service_status():
             "errors": service.error_count,
             "error_last_minute": error_count_interval,
             "error_rate_percent": round(error_rate, 2),
-            "logs": logs
+            "logs": logs,
+            "state": service.status
         }
     db.close()
     return result
+
+def change_service_status(service_name, new_status):
+    db = SessionLocal()
+    service = db.query(Service).filter(Service.name == service_name).first()
+    if service:
+        service.status = new_status
+        db.commit()
+    db.close()

@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, Column, Integer, String, Text, TIMESTAMP, ForeignKey
+from sqlalchemy import create_engine, Column, Integer, String, Text, TIMESTAMP, ForeignKey, inspect, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import datetime
@@ -23,6 +23,7 @@ class Service(Base):
     name = Column(String, unique=True, index=True)
     last_heartbeat = Column(TIMESTAMP(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
     error_count = Column(Integer, default=0)
+    status = Column(String, default="FREE")
     
 class Log(Base):
     __tablename__ = "logs"

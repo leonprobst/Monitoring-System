@@ -13,6 +13,7 @@ def main():
             config["name"],
             config["heartbeat_interval"],
             config["error_rate"],
+            config["status"],
             base_url,
         )
         print(f"Starting {service.service_name}...")
